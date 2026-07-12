@@ -55,7 +55,7 @@ const BlogCard = () => {
           :
           (filterBlog.map((item) => (
             <motion.article 
-            onClick={()=>navigate(`/blog/${item.id}`)}
+           
               key={item.id || item.title} // Index ki jagah Unique ID use karna animation ke liye zaroori hai
               layout
               initial={{ opacity: 0, y: 20, scale: 0.95 }}
@@ -70,6 +70,7 @@ const BlogCard = () => {
                   src={item.image} 
                   alt={item.title} 
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  onClick={()=>navigate(`/blog/${item.id}`)}
                 />
                 <div className="absolute top-4 left-4">
                   <span className={`inline-block px-3 py-1 text-xs font-semibold rounded-full shadow-sm ${item.bg || 'bg-gray-900'} ${item.color || 'text-white'}`}>
